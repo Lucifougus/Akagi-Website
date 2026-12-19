@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-velvet-950 text-silver font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-crimson text-silver-light;
+  }
+}
+
+@layer components {
+  .ornate-frame {
+    @apply relative border border-silver/25;
+    background:
+      linear-gradient(160deg, rgba(200, 208, 223, 0.08), rgba(184, 29, 58, 0.06)),
+      rgba(17, 20, 32, 0.6);
+  }
+
+  .ornate-frame::before,
+  .ornate-frame::after {
+    content: '';
+    @apply pointer-events-none absolute h-6 w-6;
+    border-color: rgba(200, 208, 223, 0.55);
+  }
+
+  .ornate-frame::before {
+    @apply left-0 top-0 border-l-2 border-t-2;
+  }
+
+  .ornate-frame::after {
+    @apply bottom-0 right-0 border-b-2 border-r-2;
+  }
+
+  .lace-divider {
+    @apply flex items-center gap-3;
+  }
+
+  .lace-divider::before,
+  .lace-divider::after {
+    content: '';
+    @apply h-px flex-1;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(200, 208, 223, 0.3),
+      transparent
+    );
+  }
+
+  .glass-header {
+    background: rgba(11, 13, 20, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 border border-crimson/60 bg-crimson/15 px-7 py-3 font-display text-sm tracking-[0.2em] uppercase text-blush-light;
+  }
+
+  .btn-primary:hover {
+    @apply bg-crimson/30 text-white shadow-lantern;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-blush/50 px-7 py-3 font-display text-sm tracking-[0.2em] uppercase text-blush;
+  }
+
+  .btn-outline:hover {
+    @apply bg-blush/10 text-blush-light;
+  }
+
+  .section-label {
+    @apply font-body text-xs uppercase tracking-[0.35em] text-crimson-bright;
+  }
+
+  .tag-chip {
+    @apply border border-silver/20 bg-velvet-850 px-3 py-1 text-xs text-silver-dim;
+  }
+}
